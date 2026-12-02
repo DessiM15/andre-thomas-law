@@ -1208,7 +1208,7 @@ export const en: Content = {
 
     community: {
       title: "Community | Andre Thomas Law in Houston",
-      description: `Community events from ${firm.name} in Northwest Houston, including the firm's free Thanksgiving turkey giveaway.`,
+      description: `Community events from ${firm.name} in Northwest Houston, including the firm's free Thanksgiving turkey giveaway and holiday toy drive.`,
       eyebrow: "Community",
       titleLines: ["In the Neighborhood"],
       lede:

@@ -1222,7 +1222,7 @@ export const es: Content = {
 
     community: {
       title: "Comunidad | Andre Thomas Law en Houston",
-      description: `Eventos comunitarios de ${firm.name} en el noroeste de Houston, incluida la entrega gratuita de pavos de Acción de Gracias.`,
+      description: `Eventos comunitarios de ${firm.name} en el noroeste de Houston, incluidas la entrega gratuita de pavos de Acción de Gracias y la entrega de juguetes navideña.`,
       eyebrow: "Comunidad",
       titleLines: ["En el Barrio"],
       lede:

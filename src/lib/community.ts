@@ -39,6 +39,21 @@ export type EventPhoto = {
   position?: string;
 };
 
+export type EventImage = { src: string; width: number; height: number };
+
+/**
+ * Where an event happens, when that is not the firm's own parking lot. The
+ * `Event` markup's `location` and the "open the map" link both read this.
+ */
+export type EventPlace = {
+  name: string;
+  streetAddress: string;
+  locality: string;
+  region: string;
+  postalCode: string;
+  mapsUrl: string;
+};
+
 /** Everything that changes between English and Spanish for one event. */
 export type EventCopy = {
   /** Metadata title. Carries the keyword, not a slogan. */
@@ -107,12 +122,25 @@ export type CommunityEvent = {
   utcOffset: string;
   /** The day the page went live, for the offer's `validFrom`. */
   announced: string;
-  flyer?: { src: string; width: number; height: number };
+  /**
+   * One piece of artwork, or one per language when the firm supplies the
+   * flyer in both. Read it through `eventFlyer`.
+   */
+  flyer?: EventImage | Record<Lang, EventImage>;
   /**
    * Open Graph image. Falls back to the flyer. Its alt text is the first
    * photograph's, since that is what it is cropped from.
    */
-  ogImage?: { src: string; width: number; height: number };
+  ogImage?: EventImage;
+  /** Absent means the firm's office, which is where most of these happen. */
+  place?: EventPlace;
+  /** A school or other partner hosting alongside the firm. */
+  coHost?: { name: string };
+  /**
+   * The `Event` markup's name and description. English on both language
+   * pages, as the turkey drive's always were.
+   */
+  schema: { name: string; description: string };
   photos?: EventPhoto[];
   copy: Record<Lang, EventCopy>;
 };
@@ -126,6 +154,11 @@ export const events: CommunityEvent[] = [
     end: "13:00",
     utcOffset: "-06:00",
     announced: "2026-10-21",
+    schema: {
+      name: "Andre Thomas Law Turkey Drive",
+      description:
+        "Free turkey giveaway for Houston families. 100 turkeys with all the fixings, first come first served.",
+    },
     flyer: {
       /**
        * The firm's own artwork, converted from the supplied PNG to WebP:
@@ -356,6 +389,175 @@ export const events: CommunityEvent[] = [
       },
     },
   },
+  {
+    key: "toy-drive-2026",
+    slug: { en: "toy-drive-2026", es: "entrega-de-juguetes-2026" },
+    date: "2026-12-19",
+    start: "10:00",
+    /**
+     * The flyer says "until toys last". This end is for the markup only and
+     * is not printed anywhere on the page.
+     */
+    end: "13:00",
+    utcOffset: "-06:00",
+    announced: "2026-12-02",
+    /**
+     * The firm's flyer came as one image with both languages side by side.
+     * Each half is 762 by 1024, so these are smaller than the turkey drive's
+     * artwork. Replace them, and the numbers, if the originals turn up.
+     */
+    flyer: {
+      en: { src: "/community/toy-drive-2026-flyer.webp", width: 762, height: 1024 },
+      es: { src: "/community/entrega-de-juguetes-2026-volante.webp", width: 762, height: 1024 },
+    },
+    place: {
+      name: "Worsham Elementary",
+      streetAddress: "3007 Hartwick Rd",
+      locality: "Houston",
+      region: "TX",
+      postalCode: "77093",
+      mapsUrl:
+        "https://www.google.com/maps/search/?api=1&query=Worsham+Elementary+3007+Hartwick+Rd+Houston+TX+77093",
+    },
+    coHost: { name: "Worsham Elementary" },
+    schema: {
+      name: "Santa's Workshop Toy Drive by Andre Thomas Law and Worsham Elementary",
+      description:
+        "Free drive-thru toy giveaway for Houston children in grades K-12 at Worsham Elementary. One toy per child, first come first served, until the toys are gone. Child must be present.",
+    },
+    copy: {
+      en: {
+        title: "Free Toy Drive in Houston, December 2026 | Andre Thomas Law",
+        description:
+          "Santa's Workshop Toy Drive: free toys for Houston kids in grades K-12 on Saturday, December 19, 2026 at 10 AM. Drive-thru at Worsham Elementary, hosted with Andre Thomas Law.",
+        eyebrow: "Community",
+        titleLines: ["Santa's Workshop", "Toy Drive in Houston"],
+        lede:
+          "On Saturday, December 19, 2026, Andre Thomas Law and Worsham Elementary are giving away free toys to Houston kids. It is a drive-thru at the front of the school, it starts at 10 in the morning, and it runs until the toys are gone.",
+        name: "Toy Drive 2026",
+        summary:
+          "A free drive-thru toy giveaway for kids in grades K-12, hosted with Worsham Elementary on Hartwick Road. Saturday, December 19 at 10 AM.",
+        notice: "Free toys for Houston kids on Saturday, December 19, at Worsham Elementary.",
+        whenWhereEyebrow: "When and where",
+        whenWhereTitle: "A Saturday morning, at the front of the school.",
+        facts: [
+          { label: "Day", value: ["Saturday, December 19, 2026"] },
+          {
+            label: "Time",
+            value: ["Starts at 10:00 in the morning", "We stay until the toys are gone"],
+          },
+          {
+            label: "Place",
+            value: [
+              "Worsham Elementary, at the front of the campus",
+              "3007 Hartwick Rd",
+              "Houston, TX 77093",
+            ],
+          },
+          { label: "Who", value: ["Any child in grades K-12. One toy per child."] },
+          { label: "Cost", value: ["Free. No sign up and no paperwork."] },
+        ],
+        directions: "Open the map",
+        flyerAlt:
+          "Santa's Workshop Toy Drive flyer. Santa waves from a red pickup truck loaded with presents. Saturday, December 19th at 10 AM, hosted by Andre Thomas Law and Worsham Elementary.",
+        howEyebrow: "How it works",
+        howTitle: "Three things to know before you come.",
+        steps: [
+          {
+            title: "Stay in your car",
+            body:
+              "It is a drive-thru. Pull up to the front of Worsham Elementary at 3007 Hartwick Road and we bring the toy to your window.",
+          },
+          {
+            title: "Bring your child",
+            body:
+              "Each child gets one toy, and the child has to be in the car to receive it. We have toys for every grade from kindergarten through 12th.",
+          },
+          {
+            title: "First come, first served",
+            body:
+              "There is no sign up and nothing to prove. Your child does not have to attend Worsham and you do not have to be a client of the firm. We hand toys out in the order cars arrive until they are gone.",
+          },
+        ],
+        whyEyebrow: "Why we do this",
+        whyTitle: "Every kid should have something to open.",
+        whyBody: [
+          "December is a hard month for a lot of Houston families. Rent and groceries do not take a holiday, and a toy is often the first thing a tight budget lets go of.",
+          "A school already knows its neighborhood, so we teamed up with Worsham Elementary to do this where families already are. We serve our community outside the courtroom too, and this is one more way to do it.",
+        ],
+        askEyebrow: "Questions",
+        askTitle: "Ask us, and tell a neighbor.",
+        askBody:
+          "If you have a question about the toy drive, call the office. Someone will pick up. And please share this page with friends and neighbors, so every child in our community can be part of it.",
+        askCta: "Call 713-212-3003",
+      },
+      es: {
+        title: "Entrega de Juguetes Gratis en Houston, Diciembre 2026 | Andre Thomas Law",
+        description:
+          "El Taller de Santa: juguetes gratis para niños de Houston de kínder a 12.º grado el sábado 19 de diciembre de 2026 a las 10 AM. Servicio por auto en Worsham Elementary, con Andre Thomas Law.",
+        eyebrow: "Comunidad",
+        titleLines: ["El Taller de Santa", "Entrega de Juguetes en Houston"],
+        lede:
+          "El sábado 19 de diciembre de 2026, Andre Thomas Law y Worsham Elementary regalarán juguetes a los niños de Houston. La entrega es por auto, en el frente de la escuela. Comienza a las 10 de la mañana y dura hasta que se acaben los juguetes.",
+        name: "Entrega de Juguetes 2026",
+        summary:
+          "Una entrega gratuita de juguetes por auto para niños de kínder a 12.º grado, junto con Worsham Elementary en Hartwick Road. Sábado 19 de diciembre a las 10 AM.",
+        notice: "Juguetes gratis para niños de Houston el sábado 19 de diciembre en Worsham Elementary.",
+        whenWhereEyebrow: "Cuándo y dónde",
+        whenWhereTitle: "Un sábado por la mañana, en el frente de la escuela.",
+        facts: [
+          { label: "Día", value: ["Sábado 19 de diciembre de 2026"] },
+          {
+            label: "Hora",
+            value: ["Comienza a las 10:00 de la mañana", "Nos quedamos hasta que se acaben los juguetes"],
+          },
+          {
+            label: "Lugar",
+            value: [
+              "Worsham Elementary, en el frente del plantel",
+              "3007 Hartwick Rd",
+              "Houston, TX 77093",
+            ],
+          },
+          { label: "Para quién", value: ["Cualquier niño o niña de kínder a 12.º grado. Un juguete por niño."] },
+          { label: "Costo", value: ["Gratis. Sin registro y sin papeleo."] },
+        ],
+        directions: "Abrir el mapa",
+        flyerAlt:
+          "Volante de El Taller de Santa, entrega de juguetes. Santa saluda desde una camioneta roja cargada de regalos. Sábado 19 de diciembre a las 10 AM, organizado por Andre Thomas Law y Worsham Elementary.",
+        howEyebrow: "Cómo funciona",
+        howTitle: "Tres cosas que debe saber antes de venir.",
+        steps: [
+          {
+            title: "Quédese en su auto",
+            body:
+              "La entrega es por auto. Llegue al frente de Worsham Elementary, en 3007 Hartwick Road, y le llevamos el juguete a la ventanilla.",
+          },
+          {
+            title: "Traiga a su hijo o hija",
+            body:
+              "Cada niño recibe un juguete, y el niño debe estar en el auto para recibirlo. Tenemos juguetes para todos los grados, de kínder a 12.º.",
+          },
+          {
+            title: "Por orden de llegada",
+            body:
+              "No hay registro ni nada que comprobar. Su hijo no tiene que ser alumno de Worsham y usted no tiene que ser cliente de la firma. Entregamos los juguetes en el orden en que llegan los autos, hasta que se acaben.",
+          },
+        ],
+        whyEyebrow: "Por qué lo hacemos",
+        whyTitle: "Todo niño merece tener algo que abrir.",
+        whyBody: [
+          "Diciembre es un mes difícil para muchas familias de Houston. La renta y la comida no se toman vacaciones, y un juguete suele ser lo primero que un presupuesto apretado deja ir.",
+          "Una escuela ya conoce a su vecindario, así que nos unimos a Worsham Elementary para hacerlo donde las familias ya están. Servimos a nuestra comunidad también fuera de la sala del tribunal, y esta es una manera más de hacerlo.",
+        ],
+        askEyebrow: "Preguntas",
+        askTitle: "Pregúntenos, y avísele a un vecino.",
+        askBody:
+          "Si tiene alguna pregunta sobre la entrega de juguetes, llame a la oficina. Alguien le contesta. Y por favor comparta esta página con amigos y vecinos, para que todos los niños de nuestra comunidad puedan participar.",
+        askCta: "Llame al 713-212-3003",
+      },
+    },
+  },
 ];
 
 /** The event with this localized slug, if the language has one. */
@@ -364,6 +566,10 @@ export const getEvent = (slug: string, lang: Lang): CommunityEvent | undefined =
 
 export const getEventByKey = (key: string): CommunityEvent | undefined =>
   events.find((e) => e.key === key);
+
+/** This language's flyer, whether the event has one piece of artwork or two. */
+export const eventFlyer = (e: CommunityEvent, lang: Lang): EventImage | undefined =>
+  e.flyer && ("src" in e.flyer ? e.flyer : e.flyer[lang]);
 
 /** Local start and end as offset-bearing ISO strings, for `Event` markup. */
 export const eventStart = (e: CommunityEvent) => `${e.date}T${e.start}:00${e.utcOffset}`;

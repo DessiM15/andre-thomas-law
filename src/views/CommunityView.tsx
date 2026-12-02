@@ -5,7 +5,7 @@ import CTABand from "@/components/CTABand";
 import PageHeader from "@/components/PageHeader";
 import { Eyebrow, GoldRule, Reveal } from "@/components/Reveal";
 import { content } from "@/lib/content";
-import { eventOver, eventsByDate, type CommunityEvent } from "@/lib/community";
+import { eventFlyer, eventOver, eventsByDate, type CommunityEvent } from "@/lib/community";
 import { communityPath, path, type Lang } from "@/lib/i18n";
 
 /**
@@ -121,17 +121,18 @@ function EventRow({
 }) {
   const e = event.copy[lang];
   const href = communityPath(event.slug[lang], lang);
+  const flyer = eventFlyer(event, lang);
 
   return (
     <Reveal as="li" delay={delay} className="border-b border-paper-edge">
       <Link href={href} className="group grid gap-6 py-8 sm:grid-cols-12 sm:items-center sm:gap-8">
-        {event.flyer && (
+        {flyer && (
           <div
             className="relative w-28 shrink-0 bg-ink-950 sm:col-span-2 sm:w-full"
-            style={{ aspectRatio: `${event.flyer.width} / ${event.flyer.height}` }}
+            style={{ aspectRatio: `${flyer.width} / ${flyer.height}` }}
           >
             <Image
-              src={event.flyer.src}
+              src={flyer.src}
               alt=""
               aria-hidden
               fill
@@ -141,7 +142,7 @@ function EventRow({
           </div>
         )}
 
-        <div className={event.flyer ? "sm:col-span-7" : "sm:col-span-9"}>
+        <div className={flyer ? "sm:col-span-7" : "sm:col-span-9"}>
           <h3 className="font-display text-2xl leading-snug text-ink-900 md:text-3xl">{e.name}</h3>
           <p className="mt-2 text-[0.98rem] leading-relaxed text-ink-800/75">{e.summary}</p>
         </div>
