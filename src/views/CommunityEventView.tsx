@@ -7,6 +7,7 @@ import { Eyebrow, GoldRule, Reveal } from "@/components/Reveal";
 import { content } from "@/lib/content";
 import {
   eventEnd,
+  eventFlyer,
   eventStart,
   type CommunityEvent,
 } from "@/lib/community";
@@ -34,6 +35,7 @@ export default function CommunityEventView({
   const hub = c.pages.community;
   const e = event.copy[lang];
   const hasRecap = Boolean(e.recap || event.photos?.length);
+  const flyer = eventFlyer(event, lang);
 
   /**
    * The running numerals down the left of every section on this site. Listed
@@ -64,14 +66,20 @@ export default function CommunityEventView({
   // one a rich result shows.
   const images = [
     ...(event.photos ?? []).map((p) => `${SITE_URL}${p.src}`),
-    ...(event.flyer ? [`${SITE_URL}${event.flyer.src}`] : []),
+    ...(flyer ? [`${SITE_URL}${flyer.src}`] : []),
   ];
+  const firmOrganizer = {
+    "@type": "LegalService",
+    name: firm.name,
+    url: "https://andrethomaslaw.com",
+    telephone: "+1-713-212-3003",
+  };
+  const coHostOrganizer = (name: string) => ({ "@type": "Organization", name });
   const eventJsonLd = {
     "@context": "https://schema.org",
     "@type": "Event",
-    name: "Andre Thomas Law Turkey Drive",
-    description:
-      "Free turkey giveaway for Houston families. 100 turkeys with all the fixings, first come first served.",
+    name: event.schema.name,
+    description: event.schema.description,
     startDate: eventStart(event),
     endDate: eventEnd(event),
     eventStatus: "https://schema.org/EventScheduled",
@@ -81,22 +89,17 @@ export default function CommunityEventView({
     ...(images.length ? { image: images } : {}),
     location: {
       "@type": "Place",
-      name: firm.name,
+      name: event.place?.name ?? firm.name,
       address: {
         "@type": "PostalAddress",
-        streetAddress: "13201 Northwest Fwy Ste 485",
-        addressLocality: "Houston",
-        addressRegion: "TX",
-        postalCode: "77040",
+        streetAddress: event.place?.streetAddress ?? "13201 Northwest Fwy Ste 485",
+        addressLocality: event.place?.locality ?? "Houston",
+        addressRegion: event.place?.region ?? "TX",
+        postalCode: event.place?.postalCode ?? "77040",
         addressCountry: "US",
       },
     },
-    organizer: {
-      "@type": "LegalService",
-      name: firm.name,
-      url: "https://andrethomaslaw.com",
-      telephone: "+1-713-212-3003",
-    },
+    organizer: event.coHost ? [firmOrganizer, coHostOrganizer(event.coHost.name)] : firmOrganizer,
     // Optional, but Search Console flags the event without it. The firm's
     // own people ran the drive, so the firm is who "performed" it.
     performer: { "@type": "Organization", name: firm.name },
@@ -107,7 +110,7 @@ export default function CommunityEventView({
       priceCurrency: "USD",
       availability: "https://schema.org/InStock",
       validFrom: `${event.announced}T00:00:00-06:00`,
-      url: "https://andrethomaslaw.com/community/turkey-drive-2026",
+      url: `${SITE_URL}${selfPath}`,
     },
   };
 
@@ -214,15 +217,15 @@ export default function CommunityEventView({
       >
         <div className="container-x grid gap-12 md:grid-cols-12 md:items-start md:gap-12">
           <Reveal className="md:col-span-5">
-            {event.flyer && (
+            {flyer && (
               <div
                 className="relative mx-auto w-full max-w-sm bg-ink-950 md:max-w-none"
                 style={{
-                  aspectRatio: `${event.flyer.width} / ${event.flyer.height}`,
+                  aspectRatio: `${flyer.width} / ${flyer.height}`,
                 }}
               >
                 <Image
-                  src={event.flyer.src}
+                  src={flyer.src}
                   alt={e.flyerAlt}
                   fill
                   priority={!hasRecap}
@@ -265,7 +268,7 @@ export default function CommunityEventView({
               </dl>
 
               <a
-                href={firm.mapsUrl}
+                href={event.place?.mapsUrl ?? firm.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group mt-9 inline-flex items-center gap-4 text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-ink-800"

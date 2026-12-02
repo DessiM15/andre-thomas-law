@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { firm, SITE_URL } from "@/lib/firm";
-import type { CommunityEvent } from "@/lib/community";
+import { eventFlyer, type CommunityEvent } from "@/lib/community";
 import {
   areaPath,
   communityPath,
@@ -121,7 +121,7 @@ export function eventMetadata(lang: Lang, event: CommunityEvent): Metadata {
   const { title, description, flyerAlt } = event.copy[lang];
   // The share image is cropped from the first photograph, so that is whose
   // description it carries. Before the event there is only the flyer.
-  const card = event.ogImage ?? event.flyer;
+  const card = event.ogImage ?? eventFlyer(event, lang);
   const cardAlt = event.ogImage ? (event.photos?.[0]?.alt[lang] ?? flyerAlt) : flyerAlt;
   const enPath = communityPath(event.slug.en, "en");
   const esPath = communityPath(event.slug.es, "es");
