@@ -32,6 +32,7 @@ export const routes = {
   contact: { en: "/contact", es: "/es/contacto" },
   careers: { en: "/careers", es: "/es/carreras" },
   community: { en: "/community", es: "/es/comunidad" },
+  awards: { en: "/awards", es: "/es/reconocimientos" },
   privacy: { en: "/privacy", es: "/es/privacidad" },
   disclaimer: { en: "/disclaimer", es: "/es/aviso-legal" },
   accessibility: { en: "/accessibility", es: "/es/accesibilidad" },

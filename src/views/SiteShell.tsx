@@ -1,4 +1,4 @@
-import { awards, awardSchemaName } from "@/lib/awards";
+import { ATTORNEY_SCHEMA_ID, awards, awardProfileUrls, awardSchemaName } from "@/lib/awards";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Preloader from "@/components/Preloader";
@@ -68,10 +68,13 @@ export default function SiteShell({
     // from there.
     founder: {
       "@type": "Person",
+      // The same `@id` as the Person on his bio and on the awards page, so
+      // Google reads the three as one man rather than three namesakes.
+      "@id": ATTORNEY_SCHEMA_ID,
       name: firm.attorney,
       jobTitle: lang === "es" ? "Abogado" : "Attorney",
       award: awards.map(awardSchemaName),
-      sameAs: awards.map((a) => a.profileUrl),
+      sameAs: awardProfileUrls(),
       alumniOf: [
         { "@type": "CollegeOrUniversity", name: "University of Memphis" },
         {
