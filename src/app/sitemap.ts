@@ -28,6 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { key: "accessibility", priority: 0.3, changeFrequency: "yearly" },
     { key: "careers", priority: 0.5, changeFrequency: "monthly" },
     { key: "community", priority: 0.6, changeFrequency: "monthly" },
+    { key: "awards", priority: 0.7, changeFrequency: "yearly" },
   ];
 
   // The team pages carry placeholder people until `TEAM_PLACEHOLDER` is

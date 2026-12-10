@@ -1,10 +1,19 @@
 import Link from "next/link";
+import AwardBadges from "@/components/AwardBadges";
 import CTABand from "@/components/CTABand";
 import DraftNotice from "@/components/DraftNotice";
 import PageHeader from "@/components/PageHeader";
 import Portrait from "@/components/Portrait";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { Eyebrow, GoldRule, Reveal } from "@/components/Reveal";
+import {
+  ATTORNEY_SCHEMA_ID,
+  AWARD_RECIPIENT_ID,
+  awardProfileUrls,
+  awards,
+  awardSchemaName,
+  recognition,
+} from "@/lib/awards";
 import { content } from "@/lib/content";
 import { firm, fullAddress, SITE_URL } from "@/lib/firm";
 import { path, teamPath, type Lang } from "@/lib/i18n";
@@ -37,9 +46,20 @@ function PersonSchema({
 }) {
   if (TEAM_PLACEHOLDER) return null;
 
+  // The awards list is the attorney's alone. On his page the Person carries
+  // them, under the `@id` the firm schema and the awards page also use.
+  const honored = person.id === AWARD_RECIPIENT_ID && awards.length > 0;
+
   const json = {
     "@context": "https://schema.org",
     "@type": "Person",
+    ...(honored
+      ? {
+          "@id": ATTORNEY_SCHEMA_ID,
+          award: awards.map(awardSchemaName),
+          sameAs: awardProfileUrls(),
+        }
+      : {}),
     name: person.name,
     jobTitle: bio.role,
     ...(person.image ? { image: `${SITE_URL}${person.image}` } : {}),
@@ -153,6 +173,21 @@ export default function TeamMemberView({
                 </dl>
               </div>
             </Reveal>
+
+            {/* Outside recognition, on the attorney's page only. */}
+            {person.id === AWARD_RECIPIENT_ID && awards.length > 0 && (
+              <Reveal delay={0.13}>
+                <div className="mt-12 border-t border-paper-edge pt-10">
+                  <Eyebrow n="—">{recognition[lang].bioEyebrow}</Eyebrow>
+                  <ul className="mt-7 space-y-2 text-[0.98rem] leading-relaxed text-ink-800/85">
+                    {awards.map((a) => (
+                      <li key={a.key}>{a.copy[lang].summary}</li>
+                    ))}
+                  </ul>
+                  <AwardBadges lang={lang} className="mt-7" />
+                </div>
+              </Reveal>
+            )}
 
             {/* What they actually do */}
             <Reveal delay={0.16}>

@@ -1,7 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
+import AwardBadges from "@/components/AwardBadges";
 import LangSwitch from "@/components/LangSwitch";
 import NewTab from "@/components/NewTab";
+import { awards, recognition } from "@/lib/awards";
 import { content } from "@/lib/content";
 import { firm } from "@/lib/firm";
 import { areaPath, path, type Lang } from "@/lib/i18n";
@@ -152,6 +154,15 @@ export default function Footer({ lang }: { lang: Lang }) {
             </address>
           </div>
         </div>
+
+        {/* Recognition: the badges on every page, so a visitor who lands on
+            a practice-area page from search sees them without visiting About. */}
+        {awards.length > 0 && (
+          <div className="border-t border-ink-800/60 py-12">
+            <h2 className="eyebrow mb-6 text-gold-500">{recognition[lang].footerHeading}</h2>
+            <AwardBadges lang={lang} tone="dark" />
+          </div>
+        )}
 
         {/* Legal */}
         <div className="border-t border-ink-800/60 pt-10">
