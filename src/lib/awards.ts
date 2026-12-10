@@ -105,8 +105,7 @@ export const awards: Award[] = [
     /** As the badge words it. It names no practice area, so neither do we. */
     honor: "Top Attorneys in America",
     year: 2026,
-    // No `profileUrl` yet: MyLegalWin had not published its write-up when the
-    // badge arrived (December 2026). Add it here when the attorney sends it.
+    profileUrl: "https://mylegalwin.com/attorneys/andre-thomas",
     /** The badge MyLegalWin issued, unaltered, resized in proportion only. */
     badge: {
       src: "/awards/mylegalwin-top-attorneys-in-america-2026-andre-thomas.png",
